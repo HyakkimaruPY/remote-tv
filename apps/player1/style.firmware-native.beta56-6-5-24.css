@@ -1,0 +1,226 @@
+/* UI/navigation only: preserve firmware HTML, local handlers and native player geometry. */
+#menu {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 1280px !important;
+  height: 720px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  box-shadow: none !important;
+  z-index: 20;
+}
+#menu h1 {
+  position: absolute;
+  left: 80px;
+  top: 54px;
+  width: 650px;
+  height: 50px;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+#menu h1:before {
+  content: "Remote TV";
+  display: block;
+  color: #f2f2f2;
+  font: normal 38px/46px Arial, sans-serif;
+  letter-spacing: .2px;
+}
+#menu:before {
+  content: "PLAYER LOCAL · PHILCO";
+  position: absolute;
+  right: 80px;
+  top: 70px;
+  color: #8f979d;
+  font: 14px Arial, sans-serif;
+  letter-spacing: 1.2px;
+}
+#menu:after {
+  content: "← / → NAVEGAR   ·   OK PARA ABRIR   ·   VOLTAR PARA SAIR";
+  position: absolute;
+  left: 80px;
+  bottom: 54px;
+  color: #8f979d;
+  font: 13px Arial, sans-serif;
+  letter-spacing: .4px;
+}
+#menu > #tv,
+#menu > #rawLaunch {
+  position: absolute !important;
+  top: 228px !important;
+  width: 510px !important;
+  height: 230px !important;
+  margin: 0 !important;
+  padding: 28px 30px !important;
+  overflow: hidden !important;
+  background: #101010 !important;
+  color: #eeeeee !important;
+  border: 1px solid #34383b !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  white-space: normal !important;
+  font: normal 29px/36px Arial, sans-serif !important;
+  -webkit-transform: scale(1, 1);
+  transform: scale(1, 1);
+  -webkit-transform-origin: center center;
+  transform-origin: center center;
+  -webkit-transition: -webkit-transform 150ms ease-out;
+  transition: transform 150ms ease-out;
+  z-index: 1;
+}
+#menu > #tv {
+  left: 80px !important;
+}
+#menu > #rawLaunch {
+  left: 690px !important;
+}
+#menu > #tv:before,
+#menu > #rawLaunch:before {
+  display: block;
+  margin-bottom: 17px;
+  color: #777f84;
+  font: 12px/16px Arial, sans-serif;
+  letter-spacing: 1.5px;
+}
+#menu > #tv:before {
+  content: "PLAYER";
+}
+#menu > #rawLaunch:before {
+  content: "M3U · DIRETO";
+}
+#menu > #tv:after,
+#menu > #rawLaunch:after {
+  display: block;
+  margin-top: 18px;
+  color: #a4aaae;
+  font: 15px/21px Arial, sans-serif;
+  letter-spacing: .2px;
+}
+#menu > #tv:after {
+  content: "CANAIS · FILMES · SÉRIES";
+}
+#menu > #rawLaunch:after {
+  content: "ABRIR UMA LISTA M3U DIRETA";
+}
+#menu > #tv:focus,
+#menu > #rawLaunch:focus {
+  outline: 0 !important;
+  padding: 27px 29px !important;
+  background: #191919 !important;
+  border: 2px solid #f0f0f0 !important;
+  box-shadow: 0 8px 28px rgba(255, 255, 255, .08) !important;
+  -webkit-transform: scale(1.03, 1.04);
+  transform: scale(1.03, 1.04);
+  z-index: 2;
+}
+#menu > #y2 {
+  display: none !important;
+}
+#tvlist {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 1280px !important;
+  height: 720px !important;
+  margin: 0 !important;
+  padding: 42px 70px !important;
+  overflow: hidden !important;
+  background: #000 !important;
+  box-shadow: none !important;
+  z-index: 20;
+}
+#tvlist > h1 {
+  height: 46px;
+  margin: 0 !important;
+  color: #f2f2f2 !important;
+  font: normal 34px/42px Arial, sans-serif !important;
+}
+#tvlist:before {
+  content: "CATEGORIAS";
+  position: absolute;
+  right: 70px;
+  top: 58px;
+  color: #8f979d;
+  font: 13px Arial, sans-serif;
+  letter-spacing: 1.4px;
+}
+#cats {
+  position: absolute !important;
+  left: 70px !important;
+  top: 120px !important;
+  width: 1140px !important;
+  height: 480px !important;
+  overflow: hidden !important;
+}
+#cats button {
+  display: inline-block !important;
+  vertical-align: top;
+  width: 548px !important;
+  height: 56px !important;
+  margin: 0 20px 12px 0 !important;
+  padding: 13px 18px !important;
+  overflow: hidden !important;
+  background: #101010 !important;
+  color: #eeeeee !important;
+  border: 1px solid #34383b !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis;
+  font: 20px Arial, sans-serif !important;
+  -webkit-transform: scale(1, 1);
+  transform: scale(1, 1);
+  -webkit-transition: -webkit-transform 120ms ease-out;
+  transition: transform 120ms ease-out;
+}
+#cats button:focus {
+  outline: 0 !important;
+  padding: 12px 17px !important;
+  background: #191919 !important;
+  border: 2px solid #f0f0f0 !important;
+  -webkit-transform: scale(1.02, 1.04);
+  transform: scale(1.02, 1.04);
+}
+#tvback,
+#rawIn {
+  position: absolute !important;
+  top: 632px !important;
+  width: 250px !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 10px 16px !important;
+  background: #101010 !important;
+  color: #eeeeee !important;
+  border: 1px solid #34383b !important;
+  border-radius: 8px !important;
+  text-align: center !important;
+  font: 18px Arial, sans-serif !important;
+}
+#tvback {
+  left: 70px !important;
+}
+#rawIn {
+  left: 340px !important;
+}
+#tvback:focus,
+#rawIn:focus {
+  outline: 0 !important;
+  background: #191919 !important;
+  border: 2px solid #f0f0f0 !important;
+}
+#tvlist:after {
+  content: "↑ / ↓ NAVEGAR   ·   OK PARA ABRIR   ·   VOLTAR RETORNA";
+  position: absolute;
+  right: 70px;
+  bottom: 58px;
+  color: #8f979d;
+  font: 13px Arial, sans-serif;
+  letter-spacing: .3px;
+}

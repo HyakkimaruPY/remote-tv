@@ -1,10 +1,19 @@
 {
   "schema": 1,
-  "release": "2026.12.07-beta.56.6.5.23",
+  "release": "2026.12.07-beta.56.6.5.24",
   "bootstrap_min": 4,
   "app": "player1",
   "ready_timeout_ms": 10000,
   "modules": [
+    {
+      "id": "firmware-native-ui-style",
+      "path": "apps/player1/style.firmware-native.beta56-6-5-24.css",
+      "type": "css",
+      "phase": "shell",
+      "required": true,
+      "sha256": "ff79cee97458c0102c9fe8fd558115535e08aa6d7c5fb9a4ec086e4d27ce3781",
+      "bytes": 5511
+    },
     {
       "id": "firmware-local-player-loader",
       "path": "system/readable/firmware-local-player-loader.beta56-6-5-23.js",
@@ -15,5 +24,5 @@
       "bytes": 1433
     }
   ],
-  "version": "0.56-beta.6.5.23"
+  "version": "0.56-beta.6.5.24"
 }

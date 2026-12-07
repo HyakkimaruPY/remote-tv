@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "2026.11.16-beta.56.6.5.20",
+  "release": "2026.12.07-beta.56.6.5.21",
   "bootstrap_min": 4,
   "app": "player1",
   "ready_timeout_ms": 2200,
@@ -52,12 +52,12 @@
     },
     {
       "id": "app",
-      "path": "apps/player1/app.beta56-6-5-20.js",
+      "path": "apps/player1/app.beta56-6-5-21.js",
       "type": "js",
       "phase": "app",
       "required": true,
-      "sha256": "8965cdf035cc48bb28d5173728a97735547d6c622d1089db65a6a70cd8d89cc6",
-      "bytes": 52902
+      "sha256": "cb0926b33a2689f3f0cbaaf96cd376a83ad18125a215eb15a6e749bb06f28e3a",
+      "bytes": 52846
     },
     {
       "id": "force-update",
@@ -160,12 +160,12 @@
     },
     {
       "id": "xtream-ui",
-      "path": "system/readable/xtream-ui.beta56-6-5-19.js",
+      "path": "system/readable/xtream-ui.beta56-6-5-21.js",
       "type": "js",
       "phase": "post",
       "required": true,
-      "sha256": "9b85ce70e162b8f71276da422d1ee201e9559ad4785fa1a1f47f704c8e275795",
-      "bytes": 143287
+      "sha256": "2f8ebb53629df6e1fb0a3e16dd26cab0a02d227ad66be91d84921f477a36f278",
+      "bytes": 143713
     },
     {
       "id": "live-log-overlay",
@@ -438,5 +438,5 @@
       "sha256": "d061d363e35f37f29a8afa9a62c33d988d2320c689fa3e08882f0a9e604d5d76"
     }
   ],
-  "version": "0.56-beta.6.5.20"
+  "version": "0.56-beta.6.5.21"
 }

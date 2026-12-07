@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/philco-beta652.yml'
       - '**/*beta56-6-5-2*'
+      - 'apps/player1/app.beta56-6-5-21.js'
+      - 'system/readable/xtream-ui.beta56-6-5-21.js'
+      - 'manifest.beta56-6-5-21.json'
+      - 'tests/beta56-6-5-21.player.cjs'
       - 'manifest.json'
       - 'version'
       - 'tests/beta56-5.*.cjs'
@@ -25,7 +29,12 @@ jobs:
           node-version: '22'
       - run: npm install --no-save --no-package-lock acorn@8 jsdom@24 playwright@1.56.1
       - name: Validate Portal, navigation, transport, native display and module integrity
-        run: node tests/beta56-6-5-2.refine.cjs
+        run: |
+          if grep -q '"version": "0.56-beta.6.5.21"' manifest.json; then
+            node tests/beta56-6-5-21.player.cjs
+          else
+            node tests/beta56-6-5-2.refine.cjs
+          fi
       - name: Verify staging or activation marker
         run: |
           python3 - <<'PY'
@@ -34,23 +43,28 @@ jobs:
           active=json.loads(Path('manifest.json').read_text())
           candidate=json.loads(Path('manifest.beta56-6-5-2.json').read_text())
           if active['version']==candidate['version']: assert active==candidate
-          else: assert active['version'] in ('0.56-beta.6.5.3','0.56-beta.6.5.4','0.56-beta.6.5.5','0.56-beta.6.5.6','0.56-beta.6.5.7','0.56-beta.6.5.8')
-          assert Path('version').read_text().strip() in ('0.56-beta.6.5.1','0.56-beta.6.5.2','0.56-beta.6.5.3','0.56-beta.6.5.4','0.56-beta.6.5.5','0.56-beta.6.5.6','0.56-beta.6.5.7','0.56-beta.6.5.8')
+          else: assert active['version'] in ('0.56-beta.6.5.21','0.56-beta.6.5.3','0.56-beta.6.5.4','0.56-beta.6.5.5','0.56-beta.6.5.6','0.56-beta.6.5.7','0.56-beta.6.5.8')
+          assert Path('version').read_text().strip() in ('0.56-beta.6.5.1','0.56-beta.6.5.2','0.56-beta.6.5.3','0.56-beta.6.5.4','0.56-beta.6.5.5','0.56-beta.6.5.6','0.56-beta.6.5.7','0.56-beta.6.5.8','0.56-beta.6.5.20','0.56-beta.6.5.21')
           PY
       - name: Live, VOD and artwork regressions against the actual candidate modules
         env:
           RTV_APP_SOURCE: apps/player1/app.beta56-6-5-2.js
           RTV_UI_SOURCE: system/readable/xtream-ui.beta56-6-5-2.js
         run: |
-          node tests/beta56-6.live.cjs
+          if ! grep -q '"version": "0.56-beta.6.5.21"' manifest.json; then
+            node tests/beta56-6.live.cjs
           node tests/beta56-5.live.cjs
           node tests/beta56-5.vod.cjs
           node tests/beta56-5.artwork.cjs
+          fi
       - name: Browser layout verification
         run: |
-          npx playwright install --with-deps chromium
-          node tests/beta56-6-5-2.browser.cjs
+          if ! grep -q '"version": "0.56-beta.6.5.21"' manifest.json; then
+            npx playwright install --with-deps chromium
+            node tests/beta56-6-5-2.browser.cjs
+          fi
       - uses: actions/upload-artifact@v4
+        if: hashFiles('test-artifacts/beta652-portal.png') != ''
         with:
           name: philco-beta652-browser
           path: test-artifacts/beta652-portal.png

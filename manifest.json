@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "2026.11.16-beta.56.6.5.19",
+  "release": "2026.11.16-beta.56.6.5.20",
   "bootstrap_min": 4,
   "app": "player1",
   "ready_timeout_ms": 2200,
@@ -52,12 +52,12 @@
     },
     {
       "id": "app",
-      "path": "apps/player1/app.beta56-6-5-19.js",
+      "path": "apps/player1/app.beta56-6-5-20.js",
       "type": "js",
       "phase": "app",
       "required": true,
-      "sha256": "ac7e8fd35d12509ebe781411fde49159f5d480401e2c10e6da10889d75f1397b",
-      "bytes": 50303
+      "sha256": "8965cdf035cc48bb28d5173728a97735547d6c622d1089db65a6a70cd8d89cc6",
+      "bytes": 52902
     },
     {
       "id": "force-update",
@@ -106,12 +106,12 @@
     },
     {
       "id": "xtream-stream-router",
-      "path": "system/readable/xtream-stream-router.beta56-6-5-16.js",
+      "path": "system/readable/xtream-stream-router.beta56-6-5-17.js",
       "type": "js",
       "phase": "post",
       "required": true,
-      "sha256": "f2e18ef13fbec602514598959b3bad3e8fa740fc0db3a242a0fe7a05106d331c",
-      "bytes": 3127
+      "sha256": "5cbf722a08bbfda47f9751bdd52950ad5ede632554e965e8c46af0b10ce62107",
+      "bytes": 3253
     },
     {
       "id": "autovod",
@@ -142,12 +142,12 @@
     },
     {
       "id": "common-player-ui",
-      "path": "system/readable/common-player-ui.beta56-3.js",
+      "path": "system/readable/common-player-ui.beta56-4.js",
       "type": "js",
       "phase": "post",
       "required": true,
-      "sha256": "9552394b7c6382e0be3bf50028b8c1064d3bb612a4be3eb962ed2dfcba089b4f",
-      "bytes": 31889
+      "sha256": "88b1808100f9080c26937185c60d20ebc63044ea4ea681681f20877fa335a2b5",
+      "bytes": 31935
     },
     {
       "id": "tmdb-metadata",
@@ -160,12 +160,12 @@
     },
     {
       "id": "xtream-ui",
-      "path": "system/readable/xtream-ui.beta56-6-5-18.js",
+      "path": "system/readable/xtream-ui.beta56-6-5-19.js",
       "type": "js",
       "phase": "post",
       "required": true,
-      "sha256": "45969ae0db0b4d02f69b06788961c632d484eb90cb21ce5728445f17a1f3693a",
-      "bytes": 143131
+      "sha256": "9b85ce70e162b8f71276da422d1ee201e9559ad4785fa1a1f47f704c8e275795",
+      "bytes": 143287
     },
     {
       "id": "live-log-overlay",
@@ -438,5 +438,5 @@
       "sha256": "d061d363e35f37f29a8afa9a62c33d988d2320c689fa3e08882f0a9e604d5d76"
     }
   ],
-  "version": "0.56-beta.6.5.19"
+  "version": "0.56-beta.6.5.20"
 }

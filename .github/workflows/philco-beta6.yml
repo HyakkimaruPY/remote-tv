@@ -49,6 +49,10 @@ on:
       - 'manifest.beta56-6-5-24.json'
       - 'apps/player1/style.firmware-native.beta56-6-5-24.css'
       - 'tests/beta56-6-5-24.interface-only.cjs'
+      - 'manifest.beta56-6-5-25-alpha-1.json'
+      - 'system/readable/firmware-native-api-focus.beta56-6-5-25.js'
+      - 'tests/beta56-6-5-25.raw-api-focus.cjs'
+      - 'REMOTE_BETA56_6_5_25_VALIDATION.md'
       - 'version'
   workflow_dispatch:
 
@@ -86,15 +90,15 @@ jobs:
           archive='manifest.beta56-'+m['version'].replace('0.56-beta.','').replace('.','-')+'.json'
           frozen=json.loads(Path(archive).read_text())
           assert m==frozen, 'Beta6 archive mismatches active manifest'
-          assert m['version'] in ('0.56-beta.6.3','0.56-beta.6.4','0.56-beta.6.4.1','0.56-beta.6.4.2','0.56-beta.6.5','0.56-beta.6.5.1','0.56-beta.6.5.2','0.56-beta.6.5.3','0.56-beta.6.5.4','0.56-beta.6.5.5','0.56-beta.6.5.6','0.56-beta.6.5.7','0.56-beta.6.5.8','0.56-beta.6.5.21','0.56-beta.6.5.22','0.56-beta.6.5.23','0.56-beta.6.5.24')
-          assert m['release'] in ('2026.10.22-beta.56.6.3','2026.10.22-beta.56.6.4','2026.10.22-beta.56.6.4.1','2026.10.22-beta.56.6.4.2','2026.10.24-beta.56.6.5','2026.10.24-beta.56.6.5.1','2026.10.24-beta.56.6.5.2','2026.10.28-beta.56.6.5.3','2026.10.28-beta.56.6.5.4','2026.10.29-beta.56.6.5.5','2026.10.29-beta.56.6.5.6','2026.10.29-beta.56.6.5.7','2026.11.16-beta.56.6.5.8','2026.12.07-beta.56.6.5.21','2026.12.07-beta.56.6.5.22','2026.12.07-beta.56.6.5.23','2026.12.07-beta.56.6.5.24')
+          assert m['version'] in ('0.56-beta.6.3','0.56-beta.6.4','0.56-beta.6.4.1','0.56-beta.6.4.2','0.56-beta.6.5','0.56-beta.6.5.1','0.56-beta.6.5.2','0.56-beta.6.5.3','0.56-beta.6.5.4','0.56-beta.6.5.5','0.56-beta.6.5.6','0.56-beta.6.5.7','0.56-beta.6.5.8','0.56-beta.6.5.21','0.56-beta.6.5.22','0.56-beta.6.5.23','0.56-beta.6.5.24','0.56-beta.6.5.25-alpha.1')
+          assert m['release'] in ('2026.10.22-beta.56.6.3','2026.10.22-beta.56.6.4','2026.10.22-beta.56.6.4.1','2026.10.22-beta.56.6.4.2','2026.10.24-beta.56.6.5','2026.10.24-beta.56.6.5.1','2026.10.24-beta.56.6.5.2','2026.10.28-beta.56.6.5.3','2026.10.28-beta.56.6.5.4','2026.10.29-beta.56.6.5.5','2026.10.29-beta.56.6.5.6','2026.10.29-beta.56.6.5.7','2026.11.16-beta.56.6.5.8','2026.12.07-beta.56.6.5.21','2026.12.07-beta.56.6.5.22','2026.12.07-beta.56.6.5.23','2026.12.07-beta.56.6.5.24','2026.12.07-alpha.1')
           assert len(set(x['id'] for x in m['modules']))==len(m['modules'])
           for x in m['modules']:
               b=Path(x['path']).read_bytes()
               assert len(b)==x['bytes'], x['path']
               assert hashlib.sha256(b).hexdigest()==x['sha256'], x['path']
           marker=Path('version').read_text().strip()
-          assert marker in ('0.56-beta.6.2', '0.56-beta.6.3', '0.56-beta.6.4', '0.56-beta.6.4.1','0.56-beta.6.4.2','0.56-beta.6.5','0.56-beta.6.5.1','0.56-beta.6.5.2','0.56-beta.6.5.3','0.56-beta.6.5.4','0.56-beta.6.5.5','0.56-beta.6.5.6','0.56-beta.6.5.7','0.56-beta.6.5.8','0.56-beta.6.5.20','0.56-beta.6.5.21','0.56-beta.6.5.22','0.56-beta.6.5.23','0.56-beta.6.5.24'), marker
+          assert marker in ('0.56-beta.6.2', '0.56-beta.6.3', '0.56-beta.6.4', '0.56-beta.6.4.1','0.56-beta.6.4.2','0.56-beta.6.5','0.56-beta.6.5.1','0.56-beta.6.5.2','0.56-beta.6.5.3','0.56-beta.6.5.4','0.56-beta.6.5.5','0.56-beta.6.5.6','0.56-beta.6.5.7','0.56-beta.6.5.8','0.56-beta.6.5.20','0.56-beta.6.5.21','0.56-beta.6.5.22','0.56-beta.6.5.23','0.56-beta.6.5.24','0.56-beta.6.5.25-alpha.1'), marker
           print('All',len(m['modules']),'Philco modules checked; gate:',marker)
           PY
 
@@ -103,7 +107,10 @@ jobs:
           node --check system/readable/xtream-ui.beta56-6.js
           node --check system/injections/graphos-skin-beta56-6-2.js
           node --check system/readable/firmware-local-player-loader.beta56-6-5-23.js
-          if grep -q '"version": "0.56-beta.6.5.24"' manifest.json; then
+          node --check system/readable/firmware-native-api-focus.beta56-6-5-25.js
+          if grep -q '"version": "0.56-beta.6.5.25-alpha.1"' manifest.json; then
+            node tests/beta56-6-5-25.raw-api-focus.cjs
+          elif grep -q '"version": "0.56-beta.6.5.24"' manifest.json; then
             node tests/beta56-6-5-24.interface-only.cjs
           elif grep -q '"version": "0.56-beta.6.5.23"' manifest.json; then
             node tests/beta56-6-5-23.firmware-native.cjs
@@ -147,8 +154,8 @@ jobs:
           fi
           node --check system/readable/force-update.beta56-6-1.js
           node tests/beta56-6-1.update.cjs
-          if grep -Eq '"version": "0.56-beta.6.5.(23|24)"' manifest.json; then
-            echo 'Skipping remote Xtream-player live tests: .23/.24 delegate UI/playback to firmware-local code.'
+          if grep -Eq '"version": "0.56-beta.6.5.(23|24|25-alpha\.1)"' manifest.json; then
+            echo 'Skipping remote Xtream-player live tests: .23/.24 and .25 Alpha 1 delegate UI/playback to firmware-local code.'
           else
             node tests/beta56-6.live.cjs
           fi

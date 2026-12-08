@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "release": "2026.12.08-alpha.2",
+  "bootstrap_min": 4,
+  "app": "player1",
+  "ready_timeout_ms": 10000,
+  "modules": [
+    {
+      "id": "firmware-native-ui-style",
+      "path": "apps/player1/style.firmware-native.beta56-6-5-24.css",
+      "type": "css",
+      "phase": "shell",
+      "required": true,
+      "sha256": "ff79cee97458c0102c9fe8fd558115535e08aa6d7c5fb9a4ec086e4d27ce3781",
+      "bytes": 5511
+    },
+    {
+      "id": "firmware-local-player-loader",
+      "path": "system/readable/firmware-native-api-layout-recovery.beta56-6-5-25-alpha-2.js",
+      "type": "js",
+      "phase": "app",
+      "required": true,
+      "sha256": "66833d35ce74e120e5b7ceb9496d43bb7e6c47fb1c3ecc870e8602f205e7e9ef",
+      "bytes": 70915
+    }
+  ],
+  "version": "0.56-beta.6.5.25-alpha.2"
+}
